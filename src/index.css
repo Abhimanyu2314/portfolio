@@ -1,0 +1,117 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-heading: 'HelveticaNowDisplay-Medium', 'Helvetica Neue', Arial, sans-serif;
+  --font-body: 'HelveticaNowDisplayW01-Rg', 'Helvetica Neue', Arial, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  overflow-x: hidden;
+  background-color: #050203;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: #050203;
+  color: #ffffff;
+  overflow-x: hidden;
+  overflow-y: auto;
+  min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* GPU Acceleration */
+.gpu-layer {
+  transform: translate3d(0, 0, 0);
+  will-change: transform, opacity;
+  backface-visibility: hidden;
+}
+
+@keyframes blink {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0;
+  }
+}
+
+.animate-blink {
+  animation: blink 1s step-end infinite;
+}
+
+.bg-radial-vignette {
+  background: radial-gradient(circle at center, transparent 25%, rgba(5, 2, 3, 0.95) 90%);
+}
+
+/* Custom Scrollbar for Daredevil theme */
+::-webkit-scrollbar {
+  width: 7px;
+}
+
+::-webkit-scrollbar-track {
+  background: #050203;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(239, 68, 68, 0.35);
+  border-radius: 9999px;
+  border: 1px solid rgba(0, 0, 0, 0.5);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(239, 68, 68, 0.85);
+}
+
+/* Luxury Animated Border Beam */
+@keyframes border-beam {
+  0% {
+    offset-distance: 0%;
+  }
+  100% {
+    offset-distance: 100%;
+  }
+}
+
+@keyframes shimmer-sweep {
+  0% {
+    transform: translateX(-100%);
+  }
+  100% {
+    transform: translateX(200%);
+  }
+}
+
+.animate-shimmer-sweep {
+  animation: shimmer-sweep 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+}
+
+/* Pristine Print Stylesheet for PDF Resume Export */
+@media print {
+  body {
+    background-color: #ffffff !important;
+    color: #111827 !important;
+  }
+  header, footer, canvas, button, .no-print {
+    display: none !important;
+  }
+  main, section, div, article {
+    background: transparent !important;
+    color: #111827 !important;
+    box-shadow: none !important;
+  }
+  .text-white {
+    color: #111827 !important;
+  }
+  .text-zinc-300, .text-zinc-400, .text-zinc-500 {
+    color: #4b5563 !important;
+  }
+  .text-red-300, .text-red-400 {
+    color: #b91c1c !important;
+    font-weight: 600 !important;
+  }
+}
