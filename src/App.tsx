@@ -2,6 +2,10 @@ import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import type { Variants } from 'framer-motion';
 import confetti from 'canvas-confetti';
+import daredevilBg from './assets/daredevil.png';
+import nmamitLogo from './assets/nmamit_logo.png';
+import nmamitCampus from './assets/nmamit_campus_main.png';
+import nmamitRamanujan from './assets/nmamit_ramanujan_block.png';
 import {
   PERSONAL_INFO,
   EDUCATION,
@@ -691,7 +695,7 @@ export default function App() {
           ref={bgImageRef}
           className="absolute inset-0 w-full h-full bg-cover bg-center gpu-layer scale-105"
           style={{
-            backgroundImage: `url('/daredevil.png')`,
+            backgroundImage: `url(${daredevilBg})`,
             backgroundPosition: 'center 15%',
           }}
         />
@@ -887,7 +891,7 @@ export default function App() {
                 <div className="flex items-center gap-3">
                   <div className="w-12 h-12 rounded-xl overflow-hidden bg-white p-0.5 shrink-0 border border-amber-500/40 flex items-center justify-center shadow-md">
                     <img
-                      src="/nmamit_logo.png"
+                      src={nmamitLogo}
                       alt="Nitte NMAMIT"
                       className="w-full h-full object-contain"
                     />
@@ -1510,7 +1514,7 @@ export default function App() {
                         {/* Official NMAMIT / Nitte University Seal */}
                         <div className="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl overflow-hidden bg-white p-1 shrink-0 border border-amber-500/40 shadow-[0_0_20px_rgba(245,158,11,0.25)] flex items-center justify-center">
                           <img
-                            src="/nmamit_logo.png"
+                            src={nmamitLogo}
                             alt="Nitte NMAM Institute of Technology"
                             className="w-full h-full object-contain"
                           />
@@ -1566,7 +1570,7 @@ export default function App() {
                         <div className="group relative overflow-hidden rounded-2xl border border-white/15 bg-black/60 shadow-lg">
                           <div className="aspect-[16/9] w-full overflow-hidden">
                             <img
-                              src="/nmamit_campus_main.png"
+                              src={nmamitCampus}
                               alt="NMAMIT Main Campus Infrastructure"
                               className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                             />
@@ -1584,7 +1588,7 @@ export default function App() {
                         <div className="group relative overflow-hidden rounded-2xl border border-white/15 bg-black/60 shadow-lg">
                           <div className="aspect-[16/9] w-full overflow-hidden">
                             <img
-                              src="/nmamit_ramanujan_block.png"
+                              src={nmamitRamanujan}
                               alt="NMAMIT Ramanujan Computational Block"
                               className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                             />
